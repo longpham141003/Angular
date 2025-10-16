@@ -1,0 +1,75 @@
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4">Danh sách nhân viên</h2>
+  <div>
+    <p>Tổng số nhân viên: {{ employees().length }}</p>
+  </div>
+  <div class="mt-6">
+    @if (loading()) {
+    <div class="bg-white shadow rounded-lg p-8 text-center">
+      <app-loading message="Đang tải danh sách nhân viên..."></app-loading>
+    </div>
+    } @else if (employees().length >0) {
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tên</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Chức vụ</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Lương</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Thao tác</th>
+          </tr>
+        </thead>
+        @for (employee of employees(); track employee.id){
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-gray-900">
+                {{ employee.firstName }} {{ employee.lastName }}
+              </div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ employee.email }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ employee.position }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ employee.salary }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">  <!-- ← Thêm cell này -->
+      <button
+        (click)="onDeleteClick(employee)"
+        class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1 rounded-md transition-colors"
+      >
+        Delete
+      </button>
+    </td>
+          </tr>
+        </tbody>
+        }
+      </table>
+    </div>
+    } @else {
+    <div class="bg-white shadow rounded-lg p-8 text-center">
+      <p class="text-gray-500 text-lg">Không tìm thấy nhân viên</p>
+    </div>
+    }
+  </div>
+
+  @if (showToast()) {
+    <app-animated-toast
+      [message]="toastMessage()"
+      [type]="toastType()"
+      (closed)="showToast.set(false)"
+    ></app-animated-toast>
+  }
+</div>
+
+<app-confirm-dialog
+  [isVisible]="confirmDialogVisible()"
+  [title]="'Xác nhận xóa nhân viên'"
+  [message]="employeeToDelete() ? 'Bạn có chắc chắn muốn xóa nhân viên ' + (employeeToDelete()?.lastName || '') + ' không?' : ''"
+  [confirmText]="'Xóa'"
+  [cancelText]="'Hủy'"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()"
+></app-confirm-dialog>

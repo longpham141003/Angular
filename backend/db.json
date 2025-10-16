@@ -1,0 +1,78 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "firstName": "Pham",
+      "lastName": "Quang Long",
+      "email": "pham.quanglong@company.com",
+      "phone": "0123456789",
+      "position": "Developer",
+      "departmentId": 1,
+      "salary": 80000,
+      "startDate": "2023-01-15",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "firstName": "Pham",
+      "lastName": "Thi Bich Ngoc",
+      "email": "pham.thibichngoc@company.com",
+      "phone": "0987654321",
+      "position": "Test",
+      "departmentId": 1,
+      "salary": 70000,
+      "startDate": "2023-03-20",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "firstName": "Pham",
+      "lastName": "Minh Hieu",
+      "email": "pham.minhhieu@company.com",
+      "phone": "0555123456",
+      "position": "Dev",
+      "departmentId": 1,
+      "salary": 60000,
+      "startDate": "2023-05-10",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "firstName": "Pham",
+      "lastName": "Thi Phuong Anh",
+      "email": "pham.thiphuonganh@company.com",
+      "phone": "0444987654",
+      "position": "UI/UX Designer",
+      "departmentId": 2,
+      "salary": 65000,
+      "startDate": "2022-11-01",
+      "status": "inactive"
+    }
+  ],
+  "departments": [
+    {
+      "id": 1,
+      "name": "Dev",
+      "description": "Long Development Team",
+      "employeeCount": 2
+    },
+    {
+      "id": 2,
+      "name": "Test",
+      "description": "Ngoc Testing Team",
+      "employeeCount": 0
+    }
+  ],
+  "auth": {
+    "users": [
+      {
+        "id": 1,
+        "email": "admin@company.com",
+        "password": "123456",
+        "firstName": "Admin",
+        "lastName": "User",
+        "role": "admin"
+      }
+    ]
+  }
+}
